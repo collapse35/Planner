@@ -20,11 +20,11 @@ jobs:
         run: |
           set -euo pipefail
           ZIP_FILE=""
-          for candidate in PlannerAndroid-CloudBuild-ICON.zip PlannerAndroid-CloudBuild.zip; do
+          for candidate in PlannerAndroid-CloudBuild-INTERACTIVE-FIXED.zip PlannerAndroid-CloudBuild-INTERACTIVE.zip PlannerAndroid-CloudBuild-ICON.zip PlannerAndroid-CloudBuild.zip; do
             if [ -f "$candidate" ]; then ZIP_FILE="$candidate"; break; fi
           done
           if [ -z "$ZIP_FILE" ]; then
-            echo "Could not find PlannerAndroid-CloudBuild-ICON.zip or PlannerAndroid-CloudBuild.zip in repository root."
+            echo "Could not find an Android project ZIP (INTERACTIVE-FIXED, INTERACTIVE, ICON, or standard) in repository root."
             echo "Files in repository root:"
             ls -la
             exit 1
